@@ -16,11 +16,12 @@ public class CRUDOperation {
 
     // INSERT USER (ID AUTO-INCREMENT)
     public static void insertUser() {
-        try (Connection con = getConnection();
+        try {
+            Connection con = getConnection();
              PreparedStatement pst = con.prepareStatement(
                      "INSERT INTO user (username, email, fname, lname, address, password) VALUES (?, ?, ?, ?, ?, ?)",
                      Statement.RETURN_GENERATED_KEYS
-             )) {
+             );
 
             Scanner sc = new Scanner(System.in);
 
@@ -55,7 +56,7 @@ public class CRUDOperation {
             ResultSet rs = pst.getGeneratedKeys();
             if (rs.next()) {
                 int generatedId = rs.getInt(1);
-                System.out.println("✅ User Inserted Successfully! Generated ID: " + generatedId);
+                System.out.println("User Inserted Successfully! Generated ID: " + generatedId);
             }
 
         } catch (Exception e) {
@@ -65,10 +66,9 @@ public class CRUDOperation {
 
     // GET USER BY ID
     public static void getUserByID() {
-        try (Connection con = getConnection();
-             PreparedStatement pst = con.prepareStatement(
-                     "SELECT * FROM user WHERE ID = ?"
-             )) {
+        try {
+            Connection con = getConnection();
+            PreparedStatement pst = con.prepareStatement("SELECT * FROM user WHERE ID = ?");
 
             Scanner sc = new Scanner(System.in);
             System.out.print("Enter User ID to fetch: ");
@@ -87,9 +87,8 @@ public class CRUDOperation {
                 System.out.println("Address: " + rs.getString("address"));
                 System.out.println("Password: " + rs.getString("password"));
             } else {
-                System.out.println("❌ No User Found!");
+                System.out.println("No User Found!");
             }
-
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -97,10 +96,10 @@ public class CRUDOperation {
 
     // UPDATE USER
     public static void updateUser() {
-        try (Connection con = getConnection();
+        try {Connection con = getConnection();
              PreparedStatement pst = con.prepareStatement(
                      "UPDATE user SET username=?, email=?, fname=?, lname=?, address=?, password=? WHERE ID=?"
-             )) {
+             );
 
             Scanner sc = new Scanner(System.in);
 
@@ -136,9 +135,9 @@ public class CRUDOperation {
 
             int rows = pst.executeUpdate();
             if (rows > 0)
-                System.out.println("✅ User Updated Successfully!");
+                System.out.println("User Updated Successfully!");
             else
-                System.out.println("❌ User Not Found!");
+                System.out.println("User Not Found!");
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -147,10 +146,10 @@ public class CRUDOperation {
 
     // DELETE USER
     public static void deleteUser() {
-        try (Connection con = getConnection();
+        try {Connection con = getConnection();
              PreparedStatement pst = con.prepareStatement(
                      "DELETE FROM user WHERE ID = ?"
-             )) {
+             );
 
             Scanner sc = new Scanner(System.in);
             System.out.print("Enter User ID to delete: ");
@@ -162,7 +161,7 @@ public class CRUDOperation {
             if (rows > 0)
                 System.out.println("🗑 User Deleted Successfully!");
             else
-                System.out.println("❌ User Not Found!");
+                System.out.println("User Not Found!");
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -171,8 +170,8 @@ public class CRUDOperation {
 
     // COUNT USERS
     public static void countUsers() {
-        try (Connection con = getConnection();
-             Statement st = con.createStatement()) {
+        try {Connection con = getConnection();
+             Statement st = con.createStatement();
 
             ResultSet rs = st.executeQuery("SELECT COUNT(*) FROM user");
             if (rs.next()) {
